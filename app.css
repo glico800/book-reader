@@ -1,0 +1,77 @@
+:root{color-scheme:light dark;--bg:#fbfaf7;--ink:#1c1f24;--sub:#5c6470;--line:#dcd8ce;--night:#1d3557;--amber:#e8964a}
+@media (prefers-color-scheme:dark){:root{--bg:#11161d;--ink:#e4e0d6;--sub:#9aa3ae;--line:#2a3340}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+button,select,input{font:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.pill{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;line-height:1;cursor:pointer}
+.small{font-size:14px;color:var(--sub)}
+
+/* 本棚 */
+.shelf{max-width:1040px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) max(5vw,18px) 64px}
+.shelfhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.shelfhead h1{margin:0;font-size:30px;line-height:1.4}
+.add{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--night);color:#f3eee3;cursor:pointer}
+.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.add:focus-within{outline:2px solid var(--amber);outline-offset:2px}
+.msg{min-height:1.9em;margin:8px 0;color:var(--sub)}
+.hint{margin:0 0 20px;padding:12px 16px;border:1px solid var(--amber);border-radius:8px;font-size:15px;line-height:1.7}
+.books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:32px 24px}
+.books li{position:relative}
+.open{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.cov{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:7/10;border-radius:4px;overflow:hidden;background:var(--night);box-shadow:0 8px 20px rgb(0 0 0/.25)}
+.cov img{width:100%;height:100%;object-fit:cover}
+.cov span{writing-mode:vertical-rl;max-height:80%;font-size:22px;line-height:1.5;font-weight:700;color:#f3eee3}
+.bt{display:block;margin-top:10px;padding-right:40px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.bs{display:block;font-size:13px;line-height:1.6;color:var(--sub)}
+.more{position:absolute;right:-6px;bottom:0;width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:22px;line-height:1;cursor:pointer}
+.empty{margin:12vh auto;text-align:center}.empty p{margin:0 0 8px}
+.shelf.drop{outline:3px dashed var(--amber);outline-offset:-12px}
+dialog{border:0;border-radius:12px;padding:24px;max-width:min(88vw,420px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog p{margin:0 0 12px}
+.row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.danger{background:#a4342a;border-color:#a4342a;color:#fff}
+
+/* 本を読む画面 */
+.reader{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);overscroll-behavior:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) max(4vw,14px) 10px;border-bottom:1px solid var(--line)}
+.toc{position:relative;display:inline-flex;margin-right:auto}
+.toc::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:var(--sub)}
+.toc select{appearance:none;-webkit-appearance:none;min-height:44px;max-width:44vw;padding:0 36px 0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1;cursor:pointer}
+.mode{display:flex;border:1px solid var(--line);border-radius:24px;padding:2px}
+.mode button{min-height:40px;padding:0 14px;border:0;border-radius:22px;background:none;color:var(--ink);font-size:15px;line-height:1;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--night);color:#f3eee3}
+.pagewrap{flex:1;min-height:0;position:relative;padding:28px max(5vw,18px);touch-action:pan-y pinch-zoom}
+.pager{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px) max(16px,calc(env(safe-area-inset-bottom) + 8px));border-top:1px solid var(--line)}
+.pager input{flex:1;accent-color:var(--night);min-height:44px}
+.count{font-size:14px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.zone{position:absolute;top:0;bottom:0;width:28%;border:0;background:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.zone.l{left:0}.zone.r{right:0}
+.zone:focus-visible{outline-offset:-4px}
+
+/* 本文 */
+.book{height:100%;overflow:hidden;column-fill:auto;column-width:var(--cw,300px);column-gap:var(--gap,48px);margin:0 auto;overflow-wrap:anywhere}
+.book .ch+.ch{break-before:column}
+.book.h{writing-mode:horizontal-tb;max-width:36em;line-height:2.2}
+.book.v{writing-mode:vertical-rl;line-height:2.1}
+.book p{margin:0;text-indent:1em}
+.book p.d{text-indent:0}
+.book p.brk{text-indent:0;text-align:center;color:var(--sub);font-size:14px}
+.book.h p.brk{margin:2em 0}.book.v p.brk{margin:0 1.4em}
+.book p.end{text-indent:0;text-align:end;color:var(--sub);margin-block-start:1em}
+.book h1,.book h2,.book h3,.book h4,.book h5,.book h6{line-height:1.3;margin:0;margin-block-end:1.2em;font-weight:700;break-after:avoid}
+.book h1,.book h2{font-size:30px}.book h3{font-size:24px}.book h4,.book h5,.book h6{font-size:19px}
+.book rt{font-size:.55em;font-weight:400}
+.book.noruby rt{visibility:hidden}
+.book.v .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+.book ul,.book ol{margin:0;padding-inline-start:1.6em}
+.book blockquote{margin:0;padding-inline-start:1.5em}
+.book table{border-collapse:collapse}.book td,.book th{border:1px solid var(--line);padding:.2em .5em}
+.book img.gaiji{height:1em;width:auto;vertical-align:-.1em}
+/* 絵は文章とまぜず、1ページまるごと使って大きく見せる */
+.book .ill{break-before:column;break-after:column;break-inside:avoid;margin:0;display:flex;align-items:center;justify-content:center;width:calc(var(--bw,600px) - 1px);height:calc(var(--bh,500px) - 1px)}
+.book .ill img{display:block;flex:none;width:min(var(--bw,600px) - 1px,(var(--bh,500px) - 1px)*var(--ar,.7));height:auto;aspect-ratio:var(--ar,.7);border-radius:4px}

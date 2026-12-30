@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ブックリーダー</title>
+<meta name="description" content="自分の本（EPUB・テキスト）を入れて、縦書き・横書きで読めるブックリーダー。本は端末の中だけに保存されます。">
+<meta name="theme-color" content="#1d3557">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="本棚">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="shelf" class="shelf">
+  <header class="shelfhead">
+    <h1>本棚</h1>
+    <label class="add" id="addlabel"><input type="file" id="file" multiple><span>＋ 本を追加</span></label>
+  </header>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="hint" id="ioshint" hidden>iPad・iPhoneでは、先に共有ボタンから「ホーム画面に追加」をして、そのアイコンから開いて本を入れてね。Safariのままだと、しばらく開かないうちに本が消えることがあるよ。</p>
+  <ul class="books" id="books"></ul>
+  <div class="empty" id="empty" hidden>
+    <p>まだ本がないよ。</p>
+    <p>「本を追加」から、EPUBかテキストのファイルをえらんでね。</p>
+    <p class="small">入れた本は、この端末の中だけに保存されるよ。</p>
+  </div>
+</div>
+
+<div id="reader" class="reader" hidden>
+  <nav class="bar" aria-label="本の操作">
+    <button type="button" class="pill" id="back">‹ 本棚</button>
+    <label class="toc"><span class="vh">章をえらぶ</span><select id="chsel"></select></label>
+    <div class="mode" role="group" aria-label="組み方">
+      <button type="button" data-m="v">縦書き</button>
+      <button type="button" data-m="h">横書き</button>
+    </div>
+    <div class="mode" role="group" aria-label="ふりがな" id="rubygroup">
+      <button type="button" data-r="on">ふりがな</button>
+      <button type="button" data-r="off">なし</button>
+    </div>
+  </nav>
+  <div class="pagewrap" id="wrap">
+    <main class="book v" id="book" aria-label="本文"></main>
+    <button class="zone l" type="button" id="zl" aria-label="左のページへ"></button>
+    <button class="zone r" type="button" id="zr" aria-label="右のページへ"></button>
+  </div>
+  <div class="pager">
+    <button type="button" class="pill" id="bl"></button>
+    <input type="range" id="slider" min="1" max="1" value="1" aria-label="ページ">
+    <span class="count" id="count">1 / 1</span>
+    <button type="button" class="pill" id="br"></button>
+  </div>
+</div>
+
+<dialog id="del" aria-labelledby="deltitle">
+  <p id="deltitle"></p>
+  <p class="small">この端末から消えるよ。元のファイルがあれば、また追加できるよ。</p>
+  <div class="row"><button type="button" class="pill" id="delno">やめる</button><button type="button" class="pill danger" id="delyes">本棚から消す</button></div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
